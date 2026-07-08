@@ -1,9 +1,10 @@
 class webpopup {
   constructor(options = {}) {
-    this.type = options.type || "success";
-    this.title = options.title || "Title";
-    this.description = options.description || "description of this pop-up.";
-    this.buttons = options.buttons || [{ text: "ok", onClick: () => { console.log('ok button clicked.'); } }, { text: "cancel" }];
+    this.type = options.type;
+    this.title = options.title;
+    this.description = options.description;
+    //this.buttons = options.buttons || [{ text: "ok", onClick: () => { console.log('ok button clicked.'); } }, { text: "cancel" }];
+    this.buttons = options.buttons;
     this.position = options.position || "center bottom";
     this.animation = options.animation || "fadeup";
     this.theme = options.theme || "light";
@@ -15,6 +16,7 @@ class webpopup {
     const overlay = document.createElement("div");
     overlay.className = "popup-overlay";
     overlay.onclick = () => document.body.removeChild(overlay);
+    if (this.type === "loading") { overlay.onclick = () => "" }
     this.getPos(overlay);
 
     const model = document.createElement("div");
@@ -76,6 +78,11 @@ class webpopup {
 
     overlay.appendChild(model);
     document.body.appendChild(overlay);
+  }
+  
+  remove() {
+     let overlay = document.querySelector('.popup-overlay');
+     document.body.removeChild(overlay);
   }
 
   // 👇 icon system
@@ -186,6 +193,5 @@ class webpopup {
  }
 
 }
-
 
 
